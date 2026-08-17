@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produk Dijual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="sales-page">
+  <div class="shell">
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+    <header class="topbar">
+      <div class="brand-block">
+        <button class="brand-mark brand-logo" id="logoButton" type="button" aria-label="Kembali ke dashboard">
+          <span class="brand-mark-inner" id="brandLogoFallback">Logo</span>
+        </button>
+        <div>
+          <p class="eyebrow" id="brandEyebrow">Website Penjualan</p>
+          <h1 id="brandTitle">Produk Dijual</h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-button" id="infoButton" type="button" aria-label="Buka halaman informasi">
+          <span aria-hidden="true">?</span>
+        </button>
+        <button class="icon-button cart-button" id="cartButton" type="button" aria-label="Buka keranjang">
+          <span aria-hidden="true">&#128722;</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="back-button" id="backButton" type="button">Back</button>
+      </div>
+    </header>
+
+    <main class="sales-layout" id="mainLayout">
+      <section class="toolbar view-panel active" data-view="dashboard">
+        <div class="category-strip" id="categoryStrip"></div>
+      </section>
+
+      <section class="grid-view view-panel active" data-view="dashboard">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Semua koleksi</p>
+            <h3 id="sectionTitle">Kategori All</h3>
+          </div>
+          <p class="section-note" id="sectionNote">Urut A-Z dan siap dibuka detailnya.</p>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <section class="view-panel subpage" data-view="cart">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Keranjang</p>
+            <h3>Barang yang ingin dibeli</h3>
+          </div>
+        </div>
+        <div class="cart-layout">
+          <div class="cart-items" id="cartItems"></div>
+          <aside class="cart-summary">
+            <p>Total item</p>
+            <strong id="cartSummaryCount">0</strong>
+            <p>Total belanja</p>
+            <strong id="cartSummaryTotal">Rp0</strong>
+            <button class="primary-button pay-button" id="payButton" type="button">Bayar</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view-panel subpage" data-view="info">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Info Tambahan</p>
+            <h3 id="infoTitle">Tentang Penjual</h3>
+          </div>
+        </div>
+        <article class="info-board">
+          <p id="infoBody"></p>
+          <p id="infoPhone"></p>
+          <div class="info-gallery" id="infoGallery"></div>
+        </article>
+      </section>
+
+      <aside class="admin-panel" id="adminPanel" hidden>
+        <div class="admin-head">
+          <div>
+            <p class="eyebrow">Admin</p>
+            <h3>Edit website utama</h3>
+          </div>
+        </div>
+
+        <form class="admin-form" id="brandingForm">
+          <h4>Branding Website</h4>
+          <label>
+            <span>Judul website penjualan</span>
+            <input id="brandTitleInput" type="text" placeholder="Produk Dijual">
+          </label>
+          <label>
+            <span>Teks kecil atas judul</span>
+            <input id="brandEyebrowInput" type="text" placeholder="Website Penjualan">
+          </label>
+          <label>
+            <span>Upload logo</span>
+            <input id="brandLogoFile" type="file" accept="image/*">
+          </label>
+          <div class="image-preview-wrap">
+            <div class="image-preview" id="brandLogoPreview">Preview logo</div>
+          </div>
+          <button class="secondary-button" type="submit">Simpan Branding</button>
+        </form>
+
+        <form class="admin-form" id="themeForm">
+          <h4>Warna Website</h4>
+          <div class="color-grid">
+            <label>
+              <span>Krem</span>
+              <input id="themeCream" type="color">
+            </label>
+            <label>
+              <span>Coklat</span>
+              <input id="themeCoffee" type="color">
+            </label>
+            <label>
+              <span>Coklat tua</span>
+              <input id="themeCocoa" type="color">
+            </label>
+            <label>
+              <span>Maroon</span>
+              <input id="themeMaroon" type="color">
+            </label>
+          </div>
+          <button class="secondary-button" type="submit">Simpan Warna</button>
+        </form>
+
+        <form class="admin-form" id="productForm">
+          <h4>Tambah / Edit Produk</h4>
+          <input type="hidden" id="productId">
+          <label>
+            <span>Nama produk</span>
+            <input id="productName" type="text" required>
+          </label>
+          <label>
+            <span>Kategori</span>
+            <input id="productCategory" type="text" list="categoryOptions" required>
+          </label>
+          <label>
+            <span>Harga</span>
+            <input id="productPrice" type="number" min="0" required>
+          </label>
+          <label>
+            <span>Stok</span>
+            <input id="productStock" type="number" min="1" required>
+          </label>
+          <label>
+            <span>Upload foto produk</span>
+            <input id="productImageFile" type="file" accept="image/*">
+          </label>
+          <div class="image-preview-wrap">
+            <div class="image-preview" id="productImagePreview">Preview foto produk</div>
+          </div>
+          <label>
+            <span>Informasi detail</span>
+            <textarea id="productDetails" rows="4" placeholder="Opsional"></textarea>
+          </label>
+          <div class="admin-actions">
+            <button class="primary-button" type="submit">Simpan Produk</button>
+            <button class="ghost-button" id="resetProductButton" type="button">Reset</button>
+          </div>
+        </form>
+
+        <form class="admin-form" id="categoryForm">
+          <h4>Kelola Kategori</h4>
+          <label>
+            <span>Nama kategori baru</span>
+            <input id="newCategory" type="text" placeholder="Contoh: fashion">
+          </label>
+          <button class="secondary-button" type="submit">Tambah Kategori</button>
+          <div class="category-admin-list" id="categoryAdminList"></div>
+        </form>
+
+        <form class="admin-form" id="infoForm">
+          <h4>Info Tambahan</h4>
+          <label>
+            <span>Judul info</span>
+            <input id="infoHeadingInput" type="text" required>
+          </label>
+          <label>
+            <span>Isi info</span>
+            <textarea id="infoBodyInput" rows="5" required></textarea>
+          </label>
+          <label>
+            <span>Nomor telepon bayar</span>
+            <input id="infoPhoneInput" type="text" placeholder="08123456789">
+          </label>
+          <label>
+            <span>Upload bingkai foto 1</span>
+            <input id="infoImageOneFile" type="file" accept="image/*">
+          </label>
+          <label>
+            <span>Upload bingkai foto 2</span>
+            <input id="infoImageTwoFile" type="file" accept="image/*">
+          </label>
+          <div class="info-gallery admin-gallery">
+            <div class="info-frame">
+              <div class="info-frame-image" id="infoImageOnePreview"></div>
+              <span>Bingkai 1</span>
+            </div>
+            <div class="info-frame">
+              <div class="info-frame-image" id="infoImageTwoPreview"></div>
+              <span>Bingkai 2</span>
+            </div>
+          </div>
+          <button class="secondary-button" type="submit">Simpan Info</button>
+        </form>
+
+        <div class="admin-list-wrap">
+          <div class="admin-list-head">
+            <h4>Daftar Produk</h4>
+            <p>Edit atau hapus produk dari sini.</p>
+          </div>
+          <div class="admin-list" id="adminList"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <datalist id="categoryOptions"></datalist>
+
+  <div class="lock-overlay" id="lockOverlay" hidden>
+    <form class="lock-card" id="lockForm">
+      <p class="eyebrow">Akun Pembeli</p>
+      <h3>Buka keranjang pribadi</h3>
+      <p class="lock-text">Masukkan username dan password. Kalau username baru, akun lokal akan dibuat otomatis di browser ini.</p>
+      <label>
+        <span>Username</span>
+        <input id="loginUsername" name="username" type="text" autocomplete="username" required>
+      </label>
+      <label>
+        <span>Password</span>
+        <div class="password-field">
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+          <button class="password-toggle" id="passwordToggle" type="button" aria-label="Lihat password">
+            <span aria-hidden="true">&#128065;</span>
+          </button>
+        </div>
+      </label>
+      <p class="lock-note" id="lockNote"></p>
+      <button class="primary-button" type="submit">Masuk / Buat Akun</button>
+    </form>
+  </div>
+
+  <div class="modal-overlay" id="detailModal" hidden>
+    <div class="modal-card">
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-body">
+        <div class="modal-topbar">
+          <button class="back-button modal-back-button" id="modalBackButton" type="button">Back</button>
+        </div>
+        <span class="modal-pill" id="modalCategory"></span>
+        <h3 id="modalTitle"></h3>
+        <p class="modal-price" id="modalPrice"></p>
+        <p class="modal-text" id="modalDescription"></p>
+        <div class="quantity-picker">
+          <label for="modalQty">Jumlah</label>
+          <input id="modalQty" type="number" min="1" value="1">
+          <span id="modalStock"></span>
+        </div>
+        <div class="modal-actions">
+          <button class="secondary-button" id="askButton" type="button">Tanya</button>
+          <button class="primary-button" id="buyButton" type="button">Beli</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="confirm-overlay" id="removeConfirm" hidden>
+    <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="removeConfirmTitle">
+      <h3 id="removeConfirmTitle">Apakah anda yakin ingin menghapus?</h3>
+      <div class="modal-actions">
+        <button class="ghost-button" id="cancelRemoveButton" type="button">Tidak</button>
+        <button class="primary-button" id="confirmRemoveButton" type="button">Iya</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
